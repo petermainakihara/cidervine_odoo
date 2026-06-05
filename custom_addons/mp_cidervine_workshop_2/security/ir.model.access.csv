@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_workshop_order_user,access_workshop_order_user,model_workshop_order,base.group_user,1,1,1,0
+access_workshop_order_manager,access_workshop_order_manager,model_workshop_order,base.group_system,1,1,1,1
+access_workshop_checklist_user,access_workshop_checklist_user,model_workshop_checklist,base.group_user,1,1,1,0
+access_workshop_checklist_manager,access_workshop_checklist_manager,model_workshop_checklist,base.group_system,1,1,1,1
+access_workshop_checklist_item_user,workshop.checklist.item User,model_workshop_checklist_item,base.group_user,1,1,1,1
+access_workshop_checklist_item_manager,workshop.checklist.item Manager,model_workshop_checklist_item,base.group_system,1,1,1,1
+access_account_move_custom,access.account.move.custom,model_account_move,,1,0,0,0
+access_workshop_order_line_user,access_workshop_order_line_user,model_workshop_order_line,base.group_user,1,1,1,0
+access_workshop_order_line_manager,access_workshop_order_line_manager,model_workshop_order_line,base.group_system,1,1,1,1

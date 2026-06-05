@@ -1,0 +1,82 @@
+<odoo>
+    <record id="action_report_service_history_detail" model="ir.actions.report">
+        <field name="name">Workshop Repair Order</field>
+        <field name="model">service.history</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mp_service_reports.report_service_history_detail</field>
+        <field name="report_file">mp_service_reports.report_service_history_detail</field>
+        <field name="binding_model_id" ref="model_service_history"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_service_history_detail">
+        <t t-call="web.external_layout">
+              <t t-foreach="docs" t-as="doc">
+                <main>
+                    <div class="page">
+                        <div class="header" style="text-align: center; border-bottom: 1px solid #000;">
+                            <h3 style="margin: 0;">WORKSHOP REPAIR ORDER</h3>
+                        </div>
+                        <br/>
+
+                        <!-- Customer Details -->
+                        <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td><strong>Customer </strong> Emmanuel Shisoka</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Check In:</strong> 12/13/2024 23:23:25</td>
+                                <td><strong>Check Out:</strong> </td>
+                            </tr>
+                        </table>
+
+                        <!-- Vehicle Details -->
+                        <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td><strong>Vehicle:</strong> <span t-esc="doc.vehicle_id.name or 'Unknown Vehicle'"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Odometer Reading:</strong> <t t-esc="doc.odometer_reading or '0.00'"/> km</td>
+                            </tr>
+                        </table>
+
+                        <!-- Walk-Around Check -->
+                        <h4 style="margin-top: 20px;">Sales check list</h4>
+                        <table style="width: 100%; font-size: 12px; border: 1px solid #000; border-collapse: collapse; text-align: left;">
+                            <tr>
+                                <th style="border: 1px solid #000; padding: 5px;">Items</th>
+                                <th style="border: 1px solid #000; padding: 5px;">Is available</th>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 5px;">Side mirrors</td>
+                                <td style="border: 1px solid #000; padding: 5px;">Present</td>
+                            </tr>
+                        </table>
+
+                        <h4 style="margin-top: 20px;">Products</h4>
+                        <table style="width: 100%; font-size: 12px; border: 1px solid #000; border-collapse: collapse; text-align: left;">
+                            <tr>
+                                <th style="border: 1px solid #000; padding: 5px;">Product</th>
+                                <th style="border: 1px solid #000; padding: 5px;">Price</th>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 5px;">Engine Oil</td>
+                                <td style="border: 1px solid #000; padding: 5px;">501.00</td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top: 30px; font-size: 12px;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td>
+                                        <strong>Date:</strong> 2024-12-20
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+              </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- This is the parent menu. Its ID is "menu_workshop_reports_main_parent" -->
+    <menuitem
+        id="menu_workshop_reports_main_parent"
+        name="Workshop Reports"
+        parent="sale.menu_sale_report" 
+        sequence="90"/>
+
+    <!-- This is the first child. Its parent is just "menu_workshop_reports_main_parent" -->
+    <menuitem
+        id="menu_workshop_vehicle_analysis"
+        name="Vehicle &amp; Revenue Analysis"
+        parent="menu_workshop_reports_main_parent"
+        action="mp_reports.action_workshop_vehicle_analysis_report"
+        sequence="10"/>
+
+    <!-- This is the second child. Its parent is also just "menu_workshop_reports_main_parent" -->
+    <menuitem
+        id="menu_workshop_product_analysis"
+        name="Product &amp; Category Analysis"
+        parent="menu_workshop_reports_main_parent"
+        action="mp_reports.action_workshop_product_analysis_report"
+        sequence="20"/>
+
+    <!--<menuitem
+        id="menu_workshop_sku_detail"
+        name="SKU Detail Report"
+        parent="mp_reports.menu_workshop_reports_main_parent"
+        action="mp_reports.action_workshop_sku_detail_report"
+        sequence="30"/>-->
+
+    <menuitem
+        id="menu_cider_sales_analysis"
+        name="General Workshop Analysis Report"
+        parent="mp_reports.menu_workshop_reports_main_parent" 
+        action="mp_reports.action_cider_sales_analysis_report"
+        sequence="90"/>
+</odoo>

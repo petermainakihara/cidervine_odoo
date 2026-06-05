@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View -->
+    <record id="view_workshop_product_analysis_report_search" model="ir.ui.view">
+        <field name="name">workshop.product.analysis.report.search</field>
+        <field name="model">workshop.product.analysis.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- UPDATED: Using warehouse_id -->
+                <field name="warehouse_id"/>
+                <field name="product_tag_id"/>
+                <field name="product_category_id"/>
+                <field name="product_subcategory_id"/>
+                <field name="customer_segment_id"/>
+                <group expand="1" string="Group By">
+                    <!-- UPDATED: Using warehouse_id -->
+                    <filter string="Location" name="group_location" context="{'group_by': 'warehouse_id'}"/>
+                    <filter string="Product Tag" name="group_tag" context="{'group_by': 'product_tag_id'}"/>
+                    <filter string="Product Category" name="group_category" context="{'group_by': 'product_category_id'}"/>
+                    <filter string="Product Subcategory" name="group_subcategory" context="{'group_by': 'product_subcategory_id'}"/>
+                    <filter string="Customer Segment" name="group_segment" context="{'group_by': 'customer_segment_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_workshop_product_analysis_report_pivot" model="ir.ui.view">
+        <field name="name">workshop.product.analysis.report.pivot</field>
+        <field name="model">workshop.product.analysis.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Product &amp; Category Analysis" disable_linking="True">
+                 <!-- UPDATED: Using warehouse_id -->
+                <field name="warehouse_id" type="row"/>
+                <field name="product_tag_id" type="row"/>
+                <field name="product_category_id" type="row"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- List (Tree) View -->
+    <record id="view_workshop_product_analysis_report_tree" model="ir.ui.view">
+        <field name="name">workshop.product.analysis.report.tree</field>
+        <field name="model">workshop.product.analysis.report</field>
+        <field name="arch" type="xml">
+            <list string="Product Analysis" create="false" edit="false" delete="false">
+                <field name="order_date"/>
+                <field name="order_name"/>
+                <!-- UPDATED: Using warehouse_id -->
+                <field name="warehouse_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="product_tag_id"/>
+                <field name="product_category_id"/>
+                <field name="product_subcategory_id"/>
+                <field name="quantity" sum="Total Quantity"/>
+                <field name="price_subtotal" sum="Total Subtotal"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_workshop_product_analysis_report_form" model="ir.ui.view">
+        <field name="name">workshop.product.analysis.report.form</field>
+        <field name="model">workshop.product.analysis.report</field>
+        <field name="arch" type="xml">
+            <form string="Product Analysis Record" create="false" edit="false" delete="false">
+                 <sheet>
+                    <group>
+                        <group>
+                            <field name="order_name"/>
+                            <field name="order_date"/>
+                            <field name="partner_id"/>
+                            <!-- UPDATED: Using warehouse_id -->
+                            <field name="warehouse_id"/>
+                        </group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="price_subtotal"/>
+                        </group>
+                    </group>
+                    <group string="Categorization">
+                        <field name="product_tag_id"/>
+                        <field name="product_category_id"/>
+                        <field name="product_subcategory_id"/>
+                        <field name="customer_segment_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action -->
+    <record id="action_workshop_product_analysis_report" model="ir.actions.act_window">
+        <field name="name">Product &amp; Category Analysis</field>
+        <field name="res_model">workshop.product.analysis.report</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="search_view_id" ref="view_workshop_product_analysis_report_search"/>
+    </record>
+
+    <!-- ACTION for SKU Detail Report (No changes needed here) -->
+    <record id="action_workshop_sku_detail_report" model="ir.actions.act_window">
+        <field name="name">SKU Detail Report</field>
+        <field name="res_model">workshop.product.analysis.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_workshop_product_analysis_report_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_workshop_product_analysis_report_form')})]"/>
+        <field name="search_view_id" ref="view_workshop_product_analysis_report_search"/>
+        <field name="help">Search and view individual SKU lines from all workshop orders.</field>
+    </record>
+</odoo>

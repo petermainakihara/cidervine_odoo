@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Configuration Menu -->
+    <menuitem
+        id="menu_partner_categories_config"
+        name="Partner Categories"
+        parent="contacts.res_partner_menu_config"
+        sequence="99"
+    />
+
+    <!-- 1. Partner Category -->
+    <record id="action_partner_category" model="ir.actions.act_window">
+        <field name="name">Partner Categories</field>
+        <field name="res_model">partner.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_partner_category"
+        name="Partner Categories"
+        parent="menu_partner_categories_config"
+        action="action_partner_category"
+        sequence="10"
+    />
+
+    <!-- 2. Trade Category -->
+    <record id="action_trade_category" model="ir.actions.act_window">
+        <field name="name">Trade Categories</field>
+        <field name="res_model">trade.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_trade_category"
+        name="Trade Categories"
+        parent="menu_partner_categories_config"
+        action="action_trade_category"
+        sequence="20"
+    />
+
+    <!-- 3. Outlet Type -->
+    <record id="action_outlet_type" model="ir.actions.act_window">
+        <field name="name">Outlet Types</field>
+        <field name="res_model">outlet.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_outlet_type"
+        name="Outlet Types"
+        parent="menu_partner_categories_config"
+        action="action_outlet_type"
+        sequence="30"
+    />
+
+    <!-- 4. County -->
+    <record id="action_county" model="ir.actions.act_window">
+        <field name="name">Counties</field>
+        <field name="res_model">county</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_county"
+        name="Counties"
+        parent="menu_partner_categories_config"
+        action="action_county"
+        sequence="40"
+    />
+
+    <!-- 5. Sub-County -->
+    <record id="action_sub_county" model="ir.actions.act_window">
+        <field name="name">Sub-Counties</field>
+        <field name="res_model">sub.county</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_sub_county"
+        name="Sub-Counties"
+        parent="menu_partner_categories_config"
+        action="action_sub_county"
+        sequence="50"
+    />
+
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_partner_category,partner.category,model_partner_category,base.group_user,1,1,1,1
+access_trade_category,trade.category,model_trade_category,base.group_user,1,1,1,1
+access_outlet_type,outlet.type,model_outlet_type,base.group_user,1,1,1,1
+access_county,county,model_county,base.group_user,1,1,1,1
+access_sub_county,sub.county,model_sub_county,base.group_user,1,1,1,1

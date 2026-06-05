@@ -1,0 +1,51 @@
+<odoo>
+    <!-- Inherit the partner form view -->
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.vehicles</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Vehicles" name="vehicles">
+                    <field name="vehicle_ids">
+                        <!-- Change from a tree view to a kanban view -->
+                        <kanban>
+                            <templates>
+                                <t t-name="kanban-box">
+                                    <div class="o_kanban_record">
+                                        <div class="o_kanban_primary">
+                                            <strong>
+                                                <t t-esc="record.license_plate.value" />
+                                            </strong>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <!-- Define the Kanban view for the Partner Vehicle model -->
+    <record id="view_partner_vehicle_kanban" model="ir.ui.view">
+        <field name="name">partner.vehicle.kanban</field>
+        <field name="model">partner.vehicle</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record">
+                            <div class="o_kanban_primary">
+                                <strong>
+                                    <t t-esc="record.license_plate.value" />
+                                </strong>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

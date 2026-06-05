@@ -1,0 +1,105 @@
+<odoo>
+    <template id="report_service_history">
+        <t t-name="mp_service_reports.report_service_history">
+            <t t-call="web.html_container">
+                <style>
+                    /* General Page Styling */
+                    .page {
+                        font-family: Arial, sans-serif;
+                        padding: 20px;
+                        margin: 0 auto;
+                        width: 100%;
+                        max-width: 800px;
+                        background-color: #f9f9f9;
+                        border: 1px solid #ddd;
+                        border-radius: 8px;
+                    }
+
+                    h2 {
+                        text-align: center;
+                        color: #333;
+                        font-size: 24px;
+                        margin-bottom: 20px;
+                        text-transform: uppercase;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        margin: 5px 0;
+                    }
+
+                    /* Table Styling */
+                    .table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 20px;
+                    }
+
+                    .table th,
+                    .table td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                        font-size: 14px;
+                    }
+
+                    .table th {
+                        background-color: #f4f4f4;
+                        font-weight: bold;
+                        text-transform: uppercase;
+                        color: #555;
+                    }
+
+                    .table tbody tr:nth-child(even) {
+                        background-color: #f9f9f9;
+                    }
+
+                    .table tbody tr:hover {
+                        background-color: #f1f1f1;
+                    }
+                </style>
+
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <h2>Service History Report</h2>
+                        <p><strong>Vehicle:</strong> <span t-esc="doc.vehicle_id.name or 'Unknown Vehicle'"/></p>
+                        <p><strong>Owner:</strong> <span t-esc="doc.owner_id.name or 'Unknown Owner'"/></p>
+
+                        <!-- Service History Table -->
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th>Service Date</th>
+                                    <th>Check-in Time</th>
+                                    <th>Check-out Time</th>
+                                    <th>Odometer Reading</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.service_history_ids" t-as="history">
+                                    <tr>
+                                        <td t-esc="history.service_date"/>
+                                        <td t-esc="history.check_in_time"/>
+
+                                        <!-- Fix: Ensure Check-out Time Cell Always Renders -->
+                                        <td>
+                                            <t t-if="history.check_out_time">
+                                                <span t-esc="history.check_out_time"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span>-</span> <!-- Placeholder for empty values -->
+                                            </t>
+                                        </td>
+
+                                        <!-- Odometer Reading -->
+                                        <td t-esc="history.odometer_reading"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,22 @@
+<odoo>
+    <record id="view_sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="order_type" invisible="1"/> <!-- Keeps the order_type field hidden -->
+            </xpath>
+            <xpath expr="//button[@name='action_view_delivery']" position="after">
+                <button name="action_open_workshop"
+                        type="object"
+                        string="Workshop"
+                        class="btn-secondary"
+                        icon="fa-wrench"
+                        invisible="order_type != 'workshop_order'"
+                        groups="stock.group_stock_user"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

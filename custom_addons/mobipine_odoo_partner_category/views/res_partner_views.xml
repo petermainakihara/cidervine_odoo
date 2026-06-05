@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_form_view_inherit_mobipine_category" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.mobipine.category</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Find the 'category_id' (Tags) field and add our new fields after it -->
+            <field name="category_id" position="after">
+                <group string="Categories">
+                    <field name="partner_category_id" options="{'no_create_edit': True}"/>
+                    <field name="trade_category_id" options="{'no_create_edit': True}"/>
+                    <field name="outlet_type_id" options="{'no_create_edit': True}"/>
+                    <field name="county_id" options="{'no_create_edit': True}"/>
+                    <!--<field name="sub_county_id" options="{'no_create_edit': True}"/>-->
+                    <field name="sub_county_id" 
+                           options="{'no_create_edit': True}"
+                           domain="[('county_id', '=', county_id)]"
+                           invisible="not county_id"/>
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+        noupdate="1" means Odoo will load this data once during installation.
+        If you later change a county name in the UI, upgrading the module
+        will NOT overwrite your change. This is the correct behavior for this
+        kind of master data.
+        -->
+
+        <!-- ======================= -->
+        <!--   Define All Counties   -->
+        <!-- ======================= -->
+        <record id="county_baringo" model="county"><field name="name">Baringo</field></record>
+        <record id="county_bomet" model="county"><field name="name">Bomet</field></record>
+        <record id="county_bungoma" model="county"><field name="name">Bungoma</field></record>
+        <record id="county_busia" model="county"><field name="name">Busia</field></record>
+        <record id="county_elgeyo_marakwet" model="county"><field name="name">Elgeyo-Marakwet</field></record>
+        <record id="county_embu" model="county"><field name="name">Embu</field></record>
+        <record id="county_garissa" model="county"><field name="name">Garissa</field></record>
+        <record id="county_homa_bay" model="county"><field name="name">Homa Bay</field></record>
+        <record id="county_isiolo" model="county"><field name="name">Isiolo</field></record>
+        <record id="county_kajiado" model="county"><field name="name">Kajiado</field></record>
+        <record id="county_kakamega" model="county"><field name="name">Kakamega</field></record>
+        <record id="county_kericho" model="county"><field name="name">Kericho</field></record>
+        <record id="county_kiambu" model="county"><field name="name">Kiambu</field></record>
+        <record id="county_kilifi" model="county"><field name="name">Kilifi</field></record>
+        <record id="county_kirinyaga" model="county"><field name="name">Kirinyaga</field></record>
+        <record id="county_kisii" model="county"><field name="name">Kisii</field></record>
+        <record id="county_kisumu" model="county"><field name="name">Kisumu</field></record>
+        <record id="county_kitui" model="county"><field name="name">Kitui</field></record>
+        <record id="county_kwale" model="county"><field name="name">Kwale</field></record>
+        <record id="county_laikipia" model="county"><field name="name">Laikipia</field></record>
+        <record id="county_lamu" model="county"><field name="name">Lamu</field></record>
+        <record id="county_machakos" model="county"><field name="name">Machakos</field></record>
+        <record id="county_makueni" model="county"><field name="name">Makueni</field></record>
+        <record id="county_mandera" model="county"><field name="name">Mandera</field></record>
+        <record id="county_marsabit" model="county"><field name="name">Marsabit</field></record>
+        <record id="county_meru" model="county"><field name="name">Meru</field></record>
+        <record id="county_migori" model="county"><field name="name">Migori</field></record>
+        <record id="county_mombasa" model="county"><field name="name">Mombasa</field></record>
+        <record id="county_muranga" model="county"><field name="name">Murang'a</field></record>
+        <record id="county_nairobi" model="county"><field name="name">Nairobi</field></record>
+        <record id="county_nakuru" model="county"><field name="name">Nakuru</field></record>
+        <record id="county_nandi" model="county"><field name="name">Nandi</field></record>
+        <record id="county_narok" model="county"><field name="name">Narok</field></record>
+        <record id="county_nyamira" model="county"><field name="name">Nyamira</field></record>
+        <record id="county_nyandarua" model="county"><field name="name">Nyandarua</field></record>
+        <record id="county_nyeri" model="county"><field name="name">Nyeri</field></record>
+        <record id="county_samburu" model="county"><field name="name">Samburu</field></record>
+        <record id="county_siaya" model="county"><field name="name">Siaya</field></record>
+        <record id="county_taita_taveta" model="county"><field name="name">Taita-Taveta</field></record>
+        <record id="county_tana_river" model="county"><field name="name">Tana River</field></record>
+        <record id="county_tharaka_nithi" model="county"><field name="name">Tharaka-Nithi</field></record>
+        <record id="county_trans_nzoia" model="county"><field name="name">Trans-Nzoia</field></record>
+        <record id="county_turkana" model="county"><field name="name">Turkana</field></record>
+        <record id="county_uasin_gishu" model="county"><field name="name">Uasin Gishu</field></record>
+        <record id="county_vihiga" model="county"><field name="name">Vihiga</field></record>
+        <record id="county_wajir" model="county"><field name="name">Wajir</field></record>
+        <record id="county_west_pokot" model="county"><field name="name">West Pokot</field></record>
+
+        <!-- ========================== -->
+        <!-- Define All Sub-Counties    -->
+        <!-- ========================== -->
+        <record id="sub_county_baringo_central" model="sub.county"><field name="name">Baringo Central</field><field name="county_id" ref="county_baringo"/></record>
+        <record id="sub_county_baringo_north" model="sub.county"><field name="name">Baringo North</field><field name="county_id" ref="county_baringo"/></record>
+        <record id="sub_county_baringo_south" model="sub.county"><field name="name">Baringo South</field><field name="county_id" ref="county_baringo"/></record>
+        <record id="sub_county_baringo_eldama_ravine" model="sub.county"><field name="name">Eldama Ravine</field><field name="county_id" ref="county_baringo"/></record>
+        <record id="sub_county_baringo_mogotio" model="sub.county"><field name="name">Mogotio</field><field name="county_id" ref="county_baringo"/></record>
+        <record id="sub_county_baringo_tiaty" model="sub.county"><field name="name">Tiaty</field><field name="county_id" ref="county_baringo"/></record>
+        <record id="sub_county_bomet_central" model="sub.county"><field name="name">Bomet Central</field><field name="county_id" ref="county_bomet"/></record>
+        <record id="sub_county_bomet_east" model="sub.county"><field name="name">Bomet East</field><field name="county_id" ref="county_bomet"/></record>
+        <record id="sub_county_bomet_chepalungu" model="sub.county"><field name="name">Chepalungu</field><field name="county_id" ref="county_bomet"/></record>
+        <record id="sub_county_bomet_konoin" model="sub.county"><field name="name">Konoin</field><field name="county_id" ref="county_bomet"/></record>
+        <record id="sub_county_bomet_sotik" model="sub.county"><field name="name">Sotik</field><field name="county_id" ref="county_bomet"/></record>
+        <record id="sub_county_bungoma_bumula" model="sub.county"><field name="name">Bumula</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_kabuchai" model="sub.county"><field name="name">Kabuchai</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_kanduyi" model="sub.county"><field name="name">Kanduyi</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_kimilil" model="sub.county"><field name="name">Kimilil</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_mt_elgon" model="sub.county"><field name="name">Mt Elgon</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_sirisia" model="sub.county"><field name="name">Sirisia</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_tongaren" model="sub.county"><field name="name">Tongaren</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_webuye_east" model="sub.county"><field name="name">Webuye East</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_bungoma_webuye_west" model="sub.county"><field name="name">Webuye West</field><field name="county_id" ref="county_bungoma"/></record>
+        <record id="sub_county_busia_budalangi" model="sub.county"><field name="name">Budalangi</field><field name="county_id" ref="county_busia"/></record>
+        <record id="sub_county_busia_butula" model="sub.county"><field name="name">Butula</field><field name="county_id" ref="county_busia"/></record>
+        <record id="sub_county_busia_funyula" model="sub.county"><field name="name">Funyula</field><field name="county_id" ref="county_busia"/></record>
+        <record id="sub_county_busia_nambele" model="sub.county"><field name="name">Nambele</field><field name="county_id" ref="county_busia"/></record>
+        <record id="sub_county_busia_teso_north" model="sub.county"><field name="name">Teso North</field><field name="county_id" ref="county_busia"/></record>
+        <record id="sub_county_busia_teso_south" model="sub.county"><field name="name">Teso South</field><field name="county_id" ref="county_busia"/></record>
+        <record id="sub_county_elgeyo_marakwet_keiyo_north" model="sub.county"><field name="name">Keiyo North</field><field name="county_id" ref="county_elgeyo_marakwet"/></record>
+        <record id="sub_county_elgeyo_marakwet_keiyo_south" model="sub.county"><field name="name">Keiyo South</field><field name="county_id" ref="county_elgeyo_marakwet"/></record>
+        <record id="sub_county_elgeyo_marakwet_marakwet_east" model="sub.county"><field name="name">Marakwet East</field><field name="county_id" ref="county_elgeyo_marakwet"/></record>
+        <record id="sub_county_elgeyo_marakwet_marakwet_west" model="sub.county"><field name="name">Marakwet West</field><field name="county_id" ref="county_elgeyo_marakwet"/></record>
+        <record id="sub_county_embu_manyatta" model="sub.county"><field name="name">Manyatta</field><field name="county_id" ref="county_embu"/></record>
+        <record id="sub_county_embu_mbeere_north" model="sub.county"><field name="name">Mbeere North</field><field name="county_id" ref="county_embu"/></record>
+        <record id="sub_county_embu_mbeere_south" model="sub.county"><field name="name">Mbeere South</field><field name="county_id" ref="county_embu"/></record>
+        <record id="sub_county_embu_runyenjes" model="sub.county"><field name="name">Runyenjes</field><field name="county_id" ref="county_embu"/></record>
+        <record id="sub_county_garissa_daadab" model="sub.county"><field name="name">Daadab</field><field name="county_id" ref="county_garissa"/></record>
+        <record id="sub_county_garissa_fafi" model="sub.county"><field name="name">Fafi</field><field name="county_id" ref="county_garissa"/></record>
+        <record id="sub_county_garissa_garissa" model="sub.county"><field name="name">Garissa</field><field name="county_id" ref="county_garissa"/></record>
+        <record id="sub_county_garissa_hulugho" model="sub.county"><field name="name">Hulugho</field><field name="county_id" ref="county_garissa"/></record>
+        <record id="sub_county_garissa_ijara" model="sub.county"><field name="name">Ijara</field><field name="county_id" ref="county_garissa"/></record>
+        <record id="sub_county_garissa_lagdera_balambala" model="sub.county"><field name="name">Lagdera Balambala</field><field name="county_id" ref="county_garissa"/></record>
+        <record id="sub_county_homa_bay_homabay_town" model="sub.county"><field name="name">Homabay Town</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_kabondo" model="sub.county"><field name="name">Kabondo</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_karachwonyo" model="sub.county"><field name="name">Karachwonyo</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_kasipul" model="sub.county"><field name="name">Kasipul</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_mbita" model="sub.county"><field name="name">Mbita</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_ndhiwa" model="sub.county"><field name="name">Ndhiwa</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_rangwe" model="sub.county"><field name="name">Rangwe</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_homa_bay_suba" model="sub.county"><field name="name">Suba</field><field name="county_id" ref="county_homa_bay"/></record>
+        <record id="sub_county_isiolo_central" model="sub.county"><field name="name">Central</field><field name="county_id" ref="county_isiolo"/></record>
+        <record id="sub_county_isiolo_garba_tula" model="sub.county"><field name="name">Garba Tula</field><field name="county_id" ref="county_isiolo"/></record>
+        <record id="sub_county_isiolo_kina" model="sub.county"><field name="name">Kina</field><field name="county_id" ref="county_isiolo"/></record>
+        <record id="sub_county_isiolo_merit" model="sub.county"><field name="name">Merit</field><field name="county_id" ref="county_isiolo"/></record>
+        <record id="sub_county_isiolo_oldonyiro" model="sub.county"><field name="name">Oldonyiro</field><field name="county_id" ref="county_isiolo"/></record>
+        <record id="sub_county_isiolo_sericho" model="sub.county"><field name="name">Sericho</field><field name="county_id" ref="county_isiolo"/></record>
+        <record id="sub_county_kajiado_isinya" model="sub.county"><field name="name">Isinya</field><field name="county_id" ref="county_kajiado"/></record>
+        <record id="sub_county_kajiado_kajiado_central" model="sub.county"><field name="name">Kajiado Central</field><field name="county_id" ref="county_kajiado"/></record>
+        <record id="sub_county_kajiado_kajiado_north" model="sub.county"><field name="name">Kajiado North</field><field name="county_id" ref="county_kajiado"/></record>
+        <record id="sub_county_kajiado_loitokitok" model="sub.county"><field name="name">Loitokitok</field><field name="county_id" ref="county_kajiado"/></record>
+        <record id="sub_county_kajiado_mashuuru" model="sub.county"><field name="name">Mashuuru</field><field name="county_id" ref="county_kajiado"/></record>
+        <record id="sub_county_kakamega_butere" model="sub.county"><field name="name">Butere</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_kakamega_central" model="sub.county"><field name="name">Kakamega Central</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_kakamega_east" model="sub.county"><field name="name">Kakamega East</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_kakamega_north" model="sub.county"><field name="name">Kakamega North</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_kakamega_south" model="sub.county"><field name="name">Kakamega South</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_khwisero" model="sub.county"><field name="name">Khwisero</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_lugari" model="sub.county"><field name="name">Lugari</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_lukuyani" model="sub.county"><field name="name">Lukuyani</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_lurambi" model="sub.county"><field name="name">Lurambi</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_matete" model="sub.county"><field name="name">Matete</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_mumias" model="sub.county"><field name="name">Mumias</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_mutungu" model="sub.county"><field name="name">Mutungu</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kakamega_navakholo" model="sub.county"><field name="name">Navakholo</field><field name="county_id" ref="county_kakamega"/></record>
+        <record id="sub_county_kericho_ainamoi" model="sub.county"><field name="name">Ainamoi</field><field name="county_id" ref="county_kericho"/></record>
+        <record id="sub_county_kericho_belgut" model="sub.county"><field name="name">Belgut</field><field name="county_id" ref="county_kericho"/></record>
+        <record id="sub_county_kericho_bureti" model="sub.county"><field name="name">Bureti</field><field name="county_id" ref="county_kericho"/></record>
+        <record id="sub_county_kericho_kipkelion_east" model="sub.county"><field name="name">Kipkelion East</field><field name="county_id" ref="county_kericho"/></record>
+        <record id="sub_county_kericho_kipkelion_west" model="sub.county"><field name="name">Kipkelion West</field><field name="county_id" ref="county_kericho"/></record>
+        <record id="sub_county_kericho_soin_sigowet" model="sub.county"><field name="name">Soin Sigowet</field><field name="county_id" ref="county_kericho"/></record>
+        <record id="sub_county_kiambu_gatundu_north" model="sub.county"><field name="name">Gatundu North</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_gatundu_south" model="sub.county"><field name="name">Gatundu South</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_githunguri" model="sub.county"><field name="name">Githunguri</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_juja" model="sub.county"><field name="name">Juja</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_kabete" model="sub.county"><field name="name">Kabete</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_kiambaa" model="sub.county"><field name="name">Kiambaa</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_kiambu" model="sub.county"><field name="name">Kiambu</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_kikuyu" model="sub.county"><field name="name">Kikuyu</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_limuru" model="sub.county"><field name="name">Limuru</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_ruiru" model="sub.county"><field name="name">Ruiru</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_thika_town" model="sub.county"><field name="name">Thika Town</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kiambu_lari" model="sub.county"><field name="name">Lari</field><field name="county_id" ref="county_kiambu"/></record>
+        <record id="sub_county_kilifi_genzw" model="sub.county"><field name="name">Genzw</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kilifi_kaloleni" model="sub.county"><field name="name">Kaloleni</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kilifi_kilifi_north" model="sub.county"><field name="name">Kilifi North</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kilifi_kilifi_south" model="sub.county"><field name="name">Kilifi South</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kilifi_magarini" model="sub.county"><field name="name">Magarini</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kilifi_malindi" model="sub.county"><field name="name">Malindi</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kilifi_rabai" model="sub.county"><field name="name">Rabai</field><field name="county_id" ref="county_kilifi"/></record>
+        <record id="sub_county_kirinyaga_kirinyaga_central" model="sub.county"><field name="name">Kirinyaga Central</field><field name="county_id" ref="county_kirinyaga"/></record>
+        <record id="sub_county_kirinyaga_kirinyaga_east" model="sub.county"><field name="name">Kirinyaga East</field><field name="county_id" ref="county_kirinyaga"/></record>
+        <record id="sub_county_kirinyaga_kirinyaga_west" model="sub.county"><field name="name">Kirinyaga West</field><field name="county_id" ref="county_kirinyaga"/></record>
+        <record id="sub_county_kirinyaga_mwea_east" model="sub.county"><field name="name">Mwea East</field><field name="county_id" ref="county_kirinyaga"/></record>
+        <record id="sub_county_kirinyaga_mwea_west" model="sub.county"><field name="name">Mwea West</field><field name="county_id" ref="county_kirinyaga"/></record>
+        <record id="sub_county_kisumu_central" model="sub.county"><field name="name">Kisumu Central</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kisumu_east" model="sub.county"><field name="name">Kisumu East</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kisumu_west" model="sub.county"><field name="name">Kisumu West</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kisumu_mohoroni" model="sub.county"><field name="name">Mohoroni</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kisumu_nyakach" model="sub.county"><field name="name">Nyakach</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kisumu_nyando" model="sub.county"><field name="name">Nyando</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kisumu_seme" model="sub.county"><field name="name">Seme</field><field name="county_id" ref="county_kisumu"/></record>
+        <record id="sub_county_kitui_ikutha" model="sub.county"><field name="name">Ikutha</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_katulani" model="sub.county"><field name="name">Katulani</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_kisasi" model="sub.county"><field name="name">Kisasi</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_central" model="sub.county"><field name="name">Kitui Central</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_west" model="sub.county"><field name="name">Kitui West</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_lower_yatta" model="sub.county"><field name="name">Lower Yatta</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_matiyani" model="sub.county"><field name="name">Matiyani</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_migwani" model="sub.county"><field name="name">Migwani</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_mutitu" model="sub.county"><field name="name">Mutitu</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_mutomo" model="sub.county"><field name="name">Mutomo</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_muumonikyusu" model="sub.county"><field name="name">Muumonikyusu</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_mwingi_central" model="sub.county"><field name="name">Mwingi Central</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_mwingi_east" model="sub.county"><field name="name">Mwingi East</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_nzambani" model="sub.county"><field name="name">Nzambani</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kitui_tseikuru" model="sub.county"><field name="name">Tseikuru</field><field name="county_id" ref="county_kitui"/></record>
+        <record id="sub_county_kwale_kinango" model="sub.county"><field name="name">Kinango</field><field name="county_id" ref="county_kwale"/></record>
+        <record id="sub_county_kwale_lungalunga" model="sub.county"><field name="name">Lungalunga</field><field name="county_id" ref="county_kwale"/></record>
+        <record id="sub_county_kwale_msambweni" model="sub.county"><field name="name">Msambweni</field><field name="county_id" ref="county_kwale"/></record>
+        <record id="sub_county_kwale_mutuga" model="sub.county"><field name="name">Mutuga</field><field name="county_id" ref="county_kwale"/></record>
+        <record id="sub_county_laikipia_central" model="sub.county"><field name="name">Laikipia Central</field><field name="county_id" ref="county_laikipia"/></record>
+        <record id="sub_county_laikipia_east" model="sub.county"><field name="name">Laikipia East</field><field name="county_id" ref="county_laikipia"/></record>
+        <record id="sub_county_laikipia_north" model="sub.county"><field name="name">Laikipia North</field><field name="county_id" ref="county_laikipia"/></record>
+        <record id="sub_county_laikipia_west" model="sub.county"><field name="name">Laikipia West</field><field name="county_id" ref="county_laikipia"/></record>
+        <record id="sub_county_laikipia_nyahururu" model="sub.county"><field name="name">Nyahururu</field><field name="county_id" ref="county_laikipia"/></record>
+        <record id="sub_county_lamu_east" model="sub.county"><field name="name">Lamu East</field><field name="county_id" ref="county_lamu"/></record>
+        <record id="sub_county_lamu_west" model="sub.county"><field name="name">Lamu West</field><field name="county_id" ref="county_lamu"/></record>
+        <record id="sub_county_machakos_kathiani" model="sub.county"><field name="name">Kathiani</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_machakos_machakos_town" model="sub.county"><field name="name">Machakos Town</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_machakos_masinga" model="sub.county"><field name="name">Masinga</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_machakos_matungulu" model="sub.county"><field name="name">Matungulu</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_machakos_mavoko" model="sub.county"><field name="name">Mavoko</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_machakos_mwala" model="sub.county"><field name="name">Mwala</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_machakos_yatta" model="sub.county"><field name="name">Yatta</field><field name="county_id" ref="county_machakos"/></record>
+        <record id="sub_county_makueni_kaiti" model="sub.county"><field name="name">Kaiti</field><field name="county_id" ref="county_makueni"/></record>
+        <record id="sub_county_makueni_kibwei_west" model="sub.county"><field name="name">Kibwei West</field><field name="county_id" ref="county_makueni"/></record>
+        <record id="sub_county_makueni_kibwezi_east" model="sub.county"><field name="name">Kibwezi East</field><field name="county_id" ref="county_makueni"/></record>
+        <record id="sub_county_makueni_kilome" model="sub.county"><field name="name">Kilome</field><field name="county_id" ref="county_makueni"/></record>
+        <record id="sub_county_makueni_makueni" model="sub.county"><field name="name">Makueni</field><field name="county_id" ref="county_makueni"/></record>
+        <record id="sub_county_makueni_mbooni" model="sub.county"><field name="name">Mbooni</field><field name="county_id" ref="county_makueni"/></record>
+        <record id="sub_county_mandera_banissa" model="sub.county"><field name="name">Banissa</field><field name="county_id" ref="county_mandera"/></record>
+        <record id="sub_county_mandera_lafey" model="sub.county"><field name="name">Lafey</field><field name="county_id" ref="county_mandera"/></record>
+        <record id="sub_county_mandera_mandera_east" model="sub.county"><field name="name">Mandera East</field><field name="county_id" ref="county_mandera"/></record>
+        <record id="sub_county_mandera_mandera_north" model="sub.county"><field name="name">Mandera North</field><field name="county_id" ref="county_mandera"/></record>
+        <record id="sub_county_mandera_mandera_south" model="sub.county"><field name="name">Mandera South</field><field name="county_id" ref="county_mandera"/></record>
+        <record id="sub_county_mandera_mandera_west" model="sub.county"><field name="name">Mandera West</field><field name="county_id" ref="county_mandera"/></record>
+        <record id="sub_county_marsabit_laisamis" model="sub.county"><field name="name">Laisamis</field><field name="county_id" ref="county_marsabit"/></record>
+        <record id="sub_county_marsabit_moyale" model="sub.county"><field name="name">Moyale</field><field name="county_id" ref="county_marsabit"/></record>
+        <record id="sub_county_marsabit_north_hor" model="sub.county"><field name="name">North Hor</field><field name="county_id" ref="county_marsabit"/></record>
+        <record id="sub_county_marsabit_saku" model="sub.county"><field name="name">Saku</field><field name="county_id" ref="county_marsabit"/></record>
+        <record id="sub_county_meru_buuri" model="sub.county"><field name="name">Buuri</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_igembe_central" model="sub.county"><field name="name">Igembe Central</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_igembe_north" model="sub.county"><field name="name">Igembe North</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_igembe_south" model="sub.county"><field name="name">Igembe South</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_imenti_central" model="sub.county"><field name="name">Imenti Central</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_imenti_north" model="sub.county"><field name="name">Imenti North</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_imenti_south" model="sub.county"><field name="name">Imenti South</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_tigania_east" model="sub.county"><field name="name">Tigania East</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_meru_tigania_west" model="sub.county"><field name="name">Tigania West</field><field name="county_id" ref="county_meru"/></record>
+        <record id="sub_county_migori_awendo" model="sub.county"><field name="name">Awendo</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_kuria_east" model="sub.county"><field name="name">Kuria East</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_kuria_west" model="sub.county"><field name="name">Kuria West</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_mabera" model="sub.county"><field name="name">Mabera</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_ntimaru" model="sub.county"><field name="name">Ntimaru</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_rongo" model="sub.county"><field name="name">Rongo</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_suna_east" model="sub.county"><field name="name">Suna East</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_suna_west" model="sub.county"><field name="name">Suna West</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_migori_uriri" model="sub.county"><field name="name">Uriri</field><field name="county_id" ref="county_migori"/></record>
+        <record id="sub_county_mombasa_changamwe" model="sub.county"><field name="name">Changamwe</field><field name="county_id" ref="county_mombasa"/></record>
+        <record id="sub_county_mombasa_jomvu" model="sub.county"><field name="name">Jomvu</field><field name="county_id" ref="county_mombasa"/></record>
+        <record id="sub_county_mombasa_kisauni" model="sub.county"><field name="name">Kisauni</field><field name="county_id" ref="county_mombasa"/></record>
+        <record id="sub_county_mombasa_likoni" model="sub.county"><field name="name">Likoni</field><field name="county_id" ref="county_mombasa"/></record>
+        <record id="sub_county_mombasa_mvita" model="sub.county"><field name="name">Mvita</field><field name="county_id" ref="county_mombasa"/></record>
+        <record id="sub_county_mombasa_nyali" model="sub.county"><field name="name">Nyali</field><field name="county_id" ref="county_mombasa"/></record>
+        <record id="sub_county_muranga_gatanga" model="sub.county"><field name="name">Gatanga</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_kahuro" model="sub.county"><field name="name">Kahuro</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_kandara" model="sub.county"><field name="name">Kandara</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_kangema" model="sub.county"><field name="name">Kangema</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_kigumo" model="sub.county"><field name="name">Kigumo</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_kiharu" model="sub.county"><field name="name">Kiharu</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_mathioya" model="sub.county"><field name="name">Mathioya</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_muranga_muranga_south" model="sub.county"><field name="name">Murang’a South</field><field name="county_id" ref="county_muranga"/></record>
+        <record id="sub_county_nairobi_dagoretti_north" model="sub.county"><field name="name">Dagoretti North Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_dagoretti_south" model="sub.county"><field name="name">Dagoretti South Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_embakasi_central" model="sub.county"><field name="name">Embakasi Central Sub Count</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_embakasi_east" model="sub.county"><field name="name">Embakasi East Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_embakasi_north" model="sub.county"><field name="name">Embakasi North Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_embakasi_south" model="sub.county"><field name="name">Embakasi South Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_embakasi_west" model="sub.county"><field name="name">Embakasi West Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_kamukunji" model="sub.county"><field name="name">Kamukunji Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_kasarani" model="sub.county"><field name="name">Kasarani Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_kibra" model="sub.county"><field name="name">Kibra Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_langata" model="sub.county"><field name="name">Lang'ata Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_makadara" model="sub.county"><field name="name">Makadara Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_mathare" model="sub.county"><field name="name">Mathare Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_roysambu" model="sub.county"><field name="name">Roysambu Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_ruaraka" model="sub.county"><field name="name">Ruaraka Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_starehe" model="sub.county"><field name="name">Starehe Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nairobi_westlands" model="sub.county"><field name="name">Westlands Sub County</field><field name="county_id" ref="county_nairobi"/></record>
+        <record id="sub_county_nakuru_bahati" model="sub.county"><field name="name">Bahati</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_gilgil" model="sub.county"><field name="name">Gilgil</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_kuresoi_north" model="sub.county"><field name="name">Kuresoi North</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_kuresoi_south" model="sub.county"><field name="name">Kuresoi South</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_molo" model="sub.county"><field name="name">Molo</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_naivasha" model="sub.county"><field name="name">Naivasha</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_nakuru_town_east" model="sub.county"><field name="name">Nakuru Town East</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_nakuru_town_west" model="sub.county"><field name="name">Nakuru Town West</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_njoro" model="sub.county"><field name="name">Njoro</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_rongai" model="sub.county"><field name="name">Rongai</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nakuru_subukia" model="sub.county"><field name="name">Subukia</field><field name="county_id" ref="county_nakuru"/></record>
+        <record id="sub_county_nandi_aldai" model="sub.county"><field name="name">Aldai</field><field name="county_id" ref="county_nandi"/></record>
+        <record id="sub_county_nandi_chesumei" model="sub.county"><field name="name">Chesumei</field><field name="county_id" ref="county_nandi"/></record>
+        <record id="sub_county_nandi_emgwen" model="sub.county"><field name="name">Emgwen</field><field name="county_id" ref="county_nandi"/></record>
+        <record id="sub_county_nandi_mosop" model="sub.county"><field name="name">Mosop</field><field name="county_id" ref="county_nandi"/></record>
+        <record id="sub_county_nandi_namdi_hills" model="sub.county"><field name="name">Namdi Hills</field><field name="county_id" ref="county_nandi"/></record>
+        <record id="sub_county_nandi_tindiret" model="sub.county"><field name="name">Tindiret</field><field name="county_id" ref="county_nandi"/></record>
+        <record id="sub_county_narok_east" model="sub.county"><field name="name">Narok East</field><field name="county_id" ref="county_narok"/></record>
+        <record id="sub_county_narok_north" model="sub.county"><field name="name">Narok North</field><field name="county_id" ref="county_narok"/></record>
+        <record id="sub_county_narok_south" model="sub.county"><field name="name">Narok South</field><field name="county_id" ref="county_narok"/></record>
+        <record id="sub_county_narok_west" model="sub.county"><field name="name">Narok West</field><field name="county_id" ref="county_narok"/></record>
+        <record id="sub_county_narok_transmara_east" model="sub.county"><field name="name">Transmara East</field><field name="county_id" ref="county_narok"/></record>
+        <record id="sub_county_narok_transmara_west" model="sub.county"><field name="name">Transmara West</field><field name="county_id" ref="county_narok"/></record>
+        <record id="sub_county_nyamira_borabu" model="sub.county"><field name="name">Borabu</field><field name="county_id" ref="county_nyamira"/></record>
+        <record id="sub_county_nyamira_manga" model="sub.county"><field name="name">Manga</field><field name="county_id" ref="county_nyamira"/></record>
+        <record id="sub_county_nyamira_masaba_north" model="sub.county"><field name="name">Masaba North</field><field name="county_id" ref="county_nyamira"/></record>
+        <record id="sub_county_nyamira_nyamira_north" model="sub.county"><field name="name">Nyamira North</field><field name="county_id" ref="county_nyamira"/></record>
+        <record id="sub_county_nyamira_nyamira_south" model="sub.county"><field name="name">Nyamira South</field><field name="county_id" ref="county_nyamira"/></record>
+        <record id="sub_county_nyandarua_kinangop" model="sub.county"><field name="name">Kinangop</field><field name="county_id" ref="county_nyandarua"/></record>
+        <record id="sub_county_nyandarua_kipipiri" model="sub.county"><field name="name">Kipipiri</field><field name="county_id" ref="county_nyandarua"/></record>
+        <record id="sub_county_nyandarua_ndaragwa" model="sub.county"><field name="name">Ndaragwa</field><field name="county_id" ref="county_nyandarua"/></record>
+        <record id="sub_county_nyandarua_ol_kalou" model="sub.county"><field name="name">Ol Kalou</field><field name="county_id" ref="county_nyandarua"/></record>
+        <record id="sub_county_nyandarua_ol_joro_orok" model="sub.county"><field name="name">Ol Joro Orok</field><field name="county_id" ref="county_nyandarua"/></record>
+        <record id="sub_county_nyeri_kieni_east" model="sub.county"><field name="name">Kieni East</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_kieni_west" model="sub.county"><field name="name">Kieni West</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_mathira_east" model="sub.county"><field name="name">Mathira East</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_mathira_west" model="sub.county"><field name="name">Mathira West</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_mkurweni" model="sub.county"><field name="name">Mkurweni</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_nyeri_town" model="sub.county"><field name="name">Nyeri Town</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_othaya" model="sub.county"><field name="name">Othaya</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_nyeri_tetu" model="sub.county"><field name="name">Tetu</field><field name="county_id" ref="county_nyeri"/></record>
+        <record id="sub_county_samburu_east" model="sub.county"><field name="name">Samburu East</field><field name="county_id" ref="county_samburu"/></record>
+        <record id="sub_county_samburu_north" model="sub.county"><field name="name">Samburu North</field><field name="county_id" ref="county_samburu"/></record>
+        <record id="sub_county_samburu_west" model="sub.county"><field name="name">Samburu West</field><field name="county_id" ref="county_samburu"/></record>
+        <record id="sub_county_siaya_alego_usonga" model="sub.county"><field name="name">Alego Usonga</field><field name="county_id" ref="county_siaya"/></record>
+        <record id="sub_county_siaya_bondo" model="sub.county"><field name="name">Bondo</field><field name="county_id" ref="county_siaya"/></record>
+        <record id="sub_county_siaya_gem" model="sub.county"><field name="name">Gem</field><field name="county_id" ref="county_siaya"/></record>
+        <record id="sub_county_siaya_rarieda" model="sub.county"><field name="name">Rarieda</field><field name="county_id" ref="county_siaya"/></record>
+        <record id="sub_county_siaya_ugenya" model="sub.county"><field name="name">Ugenya</field><field name="county_id" ref="county_siaya"/></record>
+        <record id="sub_county_siaya_unguja" model="sub.county"><field name="name">Unguja</field><field name="county_id" ref="county_siaya"/></record>
+        <record id="sub_county_taita_taveta_mwatate" model="sub.county"><field name="name">Mwatate</field><field name="county_id" ref="county_taita_taveta"/></record>
+        <record id="sub_county_taita_taveta_taveta" model="sub.county"><field name="name">Taveta</field><field name="county_id" ref="county_taita_taveta"/></record>
+        <record id="sub_county_taita_taveta_voi" model="sub.county"><field name="name">Voi</field><field name="county_id" ref="county_taita_taveta"/></record>
+        <record id="sub_county_taita_taveta_wundanyi" model="sub.county"><field name="name">Wundanyi</field><field name="county_id" ref="county_taita_taveta"/></record>
+        <record id="sub_county_tana_river_bura" model="sub.county"><field name="name">Bura</field><field name="county_id" ref="county_tana_river"/></record>
+        <record id="sub_county_tana_river_galole" model="sub.county"><field name="name">Galole</field><field name="county_id" ref="county_tana_river"/></record>
+        <record id="sub_county_tana_river_garsen" model="sub.county"><field name="name">Garsen</field><field name="county_id" ref="county_tana_river"/></record>
+        <record id="sub_county_tharaka_nithi_chuka" model="sub.county"><field name="name">Chuka</field><field name="county_id" ref="county_tharaka_nithi"/></record>
+        <record id="sub_county_tharaka_nithi_igambangobe" model="sub.county"><field name="name">Igambangobe</field><field name="county_id" ref="county_tharaka_nithi"/></record>
+        <record id="sub_county_tharaka_nithi_maara" model="sub.county"><field name="name">Maara</field><field name="county_id" ref="county_tharaka_nithi"/></record>
+        <record id="sub_county_tharaka_nithi_muthambi" model="sub.county"><field name="name">Muthambi</field><field name="county_id" ref="county_tharaka_nithi"/></record>
+        <record id="sub_county_tharaka_nithi_tharak_north" model="sub.county"><field name="name">Tharak North</field><field name="county_id" ref="county_tharaka_nithi"/></record>
+        <record id="sub_county_tharaka_nithi_tharaka_south" model="sub.county"><field name="name">Tharaka South</field><field name="county_id" ref="county_tharaka_nithi"/></record>
+        <record id="sub_county_trans_nzoia_cherangany" model="sub.county"><field name="name">Cherangany</field><field name="county_id" ref="county_trans_nzoia"/></record>
+        <record id="sub_county_trans_nzoia_endebess" model="sub.county"><field name="name">Endebess</field><field name="county_id" ref="county_trans_nzoia"/></record>
+        <record id="sub_county_trans_nzoia_kiminini" model="sub.county"><field name="name">Kiminini</field><field name="county_id" ref="county_trans_nzoia"/></record>
+        <record id="sub_county_trans_nzoia_kwanza" model="sub.county"><field name="name">Kwanza</field><field name="county_id" ref="county_trans_nzoia"/></record>
+        <record id="sub_county_trans_nzoia_saboti" model="sub.county"><field name="name">Saboti</field><field name="county_id" ref="county_trans_nzoia"/></record>
+        <record id="sub_county_turkana_loima" model="sub.county"><field name="name">Loima</field><field name="county_id" ref="county_turkana"/></record>
+        <record id="sub_county_turkana_central" model="sub.county"><field name="name">Turkana Central</field><field name="county_id" ref="county_turkana"/></record>
+        <record id="sub_county_turkana_east" model="sub.county"><field name="name">Turkana East</field><field name="county_id" ref="county_turkana"/></record>
+        <record id="sub_county_turkana_north" model="sub.county"><field name="name">Turkana North</field><field name="county_id" ref="county_turkana"/></record>
+        <record id="sub_county_turkana_south" model="sub.county"><field name="name">Turkana South</field><field name="county_id" ref="county_turkana"/></record>
+        <record id="sub_county_uasin_gishu_ainabkoi" model="sub.county"><field name="name">Ainabkoi</field><field name="county_id" ref="county_uasin_gishu"/></record>
+        <record id="sub_county_uasin_gishu_kapseret" model="sub.county"><field name="name">Kapseret</field><field name="county_id" ref="county_uasin_gishu"/></record>
+        <record id="sub_county_uasin_gishu_kesses" model="sub.county"><field name="name">Kesses</field><field name="county_id" ref="county_uasin_gishu"/></record>
+        <record id="sub_county_uasin_gishu_moiben" model="sub.county"><field name="name">Moiben</field><field name="county_id" ref="county_uasin_gishu"/></record>
+        <record id="sub_county_uasin_gishu_soy" model="sub.county"><field name="name">Soy</field><field name="county_id" ref="county_uasin_gishu"/></record>
+        <record id="sub_county_uasin_gishu_turbo" model="sub.county"><field name="name">Turbo</field><field name="county_id" ref="county_uasin_gishu"/></record>
+        <record id="sub_county_vihiga_emuhaya" model="sub.county"><field name="name">Emuhaya</field><field name="county_id" ref="county_vihiga"/></record>
+        <record id="sub_county_vihiga_hamisi" model="sub.county"><field name="name">Hamisi</field><field name="county_id" ref="county_vihiga"/></record>
+        <record id="sub_county_vihiga_luanda" model="sub.county"><field name="name">Luanda</field><field name="county_id" ref="county_vihiga"/></record>
+        <record id="sub_county_vihiga_sabatia" model="sub.county"><field name="name">Sabatia</field><field name="county_id" ref="county_vihiga"/></record>
+        <record id="sub_county_vihiga_vihiga" model="sub.county"><field name="name">Vihiga</field><field name="county_id" ref="county_vihiga"/></record>
+        <record id="sub_county_wajir_eldas" model="sub.county"><field name="name">Eldas</field><field name="county_id" ref="county_wajir"/></record>
+        <record id="sub_county_wajir_tarbaj" model="sub.county"><field name="name">Tarbaj</field><field name="county_id" ref="county_wajir"/></record>
+        <record id="sub_county_wajir_east" model="sub.county"><field name="name">Wajir East</field><field name="county_id" ref="county_wajir"/></record>
+        <record id="sub_county_wajir_north" model="sub.county"><field name="name">Wajir North</field><field name="county_id" ref="county_wajir"/></record>
+        <record id="sub_county_wajir_south" model="sub.county"><field name="name">Wajir South</field><field name="county_id" ref="county_wajir"/></record>
+        <record id="sub_county_wajir_west" model="sub.county"><field name="name">Wajir West</field><field name="county_id" ref="county_wajir"/></record>
+        <record id="sub_county_west_pokot_central_pokot" model="sub.county"><field name="name">Central Pokot</field><field name="county_id" ref="county_west_pokot"/></record>
+        <record id="sub_county_west_pokot_north_pokot" model="sub.county"><field name="name">North Pokot</field><field name="county_id" ref="county_west_pokot"/></record>
+        <record id="sub_county_west_pokot_pokot_south" model="sub.county"><field name="name">Pokot South</field><field name="county_id" ref="county_west_pokot"/></record>
+        <record id="sub_county_west_pokot_west_pokot" model="sub.county"><field name="name">West Pokot</field><field name="county_id" ref="county_west_pokot"/></record>
+    </data>
+</odoo>

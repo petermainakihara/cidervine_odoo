@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_order_form_inherit_vehicle" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.vehicle</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <!-- Vehicle Owner Field -->
+                <field name="vehicle_owner"
+                       widget="many2one"
+                       options="{'no_create': False}"
+                       placeholder="Type to find an owner..."
+                       readonly="state in ['cancel', 'sale']"/>
+
+                <!-- Vehicle Field -->
+                <field name="vehicle_id"
+                       widget="many2one"
+                       options="{'no_create': False}"
+                       placeholder="Type to find a vehicle..."
+                       readonly="state in ['cancel', 'sale']"/>
+                <!--<field name="vehicle_category_id"/>-->
+            </xpath>
+
+        </field>
+    </record>
+    <record id="view_sale_order_form_inherit_checkin_checkout" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.checkin.checkout</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='validity_date']" position="before">
+                <field name="check_in_time" placeholder="Enter Check In Time" widget="datetime"/>
+                <field name="check_out_time" placeholder="Enter Check Out Time" widget="datetime"/>
+                <field name="odometer_reading" placeholder="Enter Odometer Reading"/>
+            </xpath>
+        </field>
+    </record>
+     <record id="view_order_tree_inherit_vehicle" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.vehicle</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="vehicle_id"/>
+            </xpath>
+      </field>
+    </record>
+</odoo>

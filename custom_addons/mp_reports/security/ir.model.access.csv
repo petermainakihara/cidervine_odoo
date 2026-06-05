@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_workshop_vehicle_analysis_report_user,workshop.vehicle.analysis.report.user,model_workshop_vehicle_analysis_report,base.group_user,1,0,0,0
+access_workshop_product_analysis_report_user,workshop.product.analysis.report.user,model_workshop_product_analysis_report,base.group_user,1,0,0,0
+access_cider_sales_analysis_report_user,cider.sales.analysis.report.user,model_cider_sales_analysis_report,base.group_user,1,0,0,0

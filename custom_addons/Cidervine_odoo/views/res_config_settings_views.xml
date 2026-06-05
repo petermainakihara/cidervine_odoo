@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_ujumbe" model="ir.ui.view">
+        <field name="name">res.config.settings.view.ujumbe</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Ujumbe SMS" name="ujumbe_sms" logo="/base/static/description/settings.png">
+                    <block title="Ujumbe SMS Credentials" name="ujumbe_credentials">
+                        <setting string="API Key" help="Your Ujumbe SMS API key from ujumbesms.co.ke">
+                            <field name="ujumbe_api_key" password="True"/>
+                        </setting>
+                        <setting string="Account Email" help="Email address registered on your Ujumbe account">
+                            <field name="ujumbe_email"/>
+                        </setting>
+                        <setting string="Sender ID" help="Your registered sender ID (default: UjumbeSMS)">
+                            <field name="ujumbe_sender_id"/>
+                        </setting>
+                        <setting string="API URL" help="Ujumbe API endpoint URL">
+                            <field name="ujumbe_url"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

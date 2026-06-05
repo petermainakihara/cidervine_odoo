@@ -1,0 +1,342 @@
+<odoo>
+    <record id="action_report_workshop_order_detail" model="ir.actions.report">
+        <field name="name">Workshop Repair Order</field>
+        <field name="model">workshop.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mp_cidervine_workshop_2.report_workshop_order_detail</field>
+        <field name="report_file">mp_cidervine_workshop_2.report_workshop_order_detail</field>
+        <field name="binding_model_id" ref="model_workshop_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_workshop_order_detail">
+        <t t-call="mp_cidervine_workshop_2.external_layout_no_footer">
+            <t t-foreach="docs" t-as="doc">
+                <main>
+                    <div class="page">
+                        <div style="color: #CC0000; font-weight: bold; font-size: 24px; margin-top: 5px; margin-bottom: 5px;">
+                            <span>Workshop Order </span>                            <!-- This is the new formatting logic -->
+                            <t t-if="doc.sale_order_id.name">
+                                <t t-set="order_name" t-value="doc.sale_order_id.name"/>
+                                <t t-set="year" t-value="datetime.datetime.now().year"/>
+                                <!-- Slices the string to get everything AFTER the first character -->
+                                <t t-set="number_part" t-value="order_name[1:]"/>
+                                
+                                <span t-esc="f'W/{year}/{number_part}'"/>
+                            </t>
+                        </div>
+                        <!--<div style="text-align: left; font-weight: bold; font-size: 18px; margin-bottom: 10px;">
+                            <span>Workshop Order/</span>
+                            <span t-esc="(doc.sale_order_id.name or '').replace('S', 'W', 1)"/>
+                        </div>-->
+                        <!-- Header -->
+                        <div style="text-align: center; ">
+                            <h3 style="margin: 0; font-weight: bold;">ISUZU AUTHORISED SERVICE OUTLET</h3>
+
+                            <p style="margin: 0; font-size: 10px;">Workshop Repair Order</p>
+                            <p style="margin: 0; font-size: 10px;">P.O. Box 911-00902 | ISUZU MASHINANI KIKUYU | Tel: 0728 623 359</p>
+                        </div>
+
+                                                <!-- Customer Details -->
+                        <table style="width: 100%; font-size: 10px; margin-bottom: 2px; border: 1px solid black; padding: 2px;">
+                            <tr>
+                                <th style="width: 100%; font-size: 10px; border-bottom: 1px solid black; padding: 2px;" colspan="2"> CUSTOMER'S DETAILS</th>
+
+                            </tr>
+                            <tr>
+                                <td><strong>Customer's Name:</strong> <span t-esc="doc.sale_order_id.partner_id.name or ''"/></td>
+                                <td><strong>Contact:</strong>  <span t-esc="doc.vehicle_id.owner_id.name or ''"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contact Address:</strong> <span t-esc="doc.vehicle_id.customer_id.street or ''"/> </td>
+                                <td><strong>Telephone Numbers:</strong>  <span t-esc="doc.vehicle_id.customer_id.mobile or ''"/> </td>
+                
+                            </tr>
+                            <!--<tr>
+                                <td><strong>Sales Order No:</strong> <span t-esc="doc.sale_id.name or ''"/></td>
+                            </tr>-->
+                            <tr>
+                                <td><strong>Driver:</strong> <span t-esc="doc.vehicle_id.driver_id.name or 'N/A'"/></td>
+                                <td><strong>Driver's Contact:</strong> <span t-esc="doc.vehicle_id.owner_id.mobile or doc.vehicle_id.driver_id.phone or 'N/A'"/></td>
+                            </tr>
+                            <tr style="width: 100%; font-size: 10px; border-top: 1px solid black;">
+                                <td style="padding: 2px;"><strong>Date In:</strong>  <span t-esc="doc.check_in_time" t-options="{'widget': 'datetime', 'format': 'MMM dd, yyyy, h:mm a'}"/></td>
+                                <td style="padding: 2px;"><strong>Date Out:</strong>   <span t-esc="doc.check_out_time" t-options="{'widget': 'datetime', 'format': 'MMM dd, yyyy, h:mm a'}"/> </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="padding: 2px; border-top: 1px solid black;">
+                                    <strong>Sales Order No:</strong>
+                                    <span t-esc="doc.sale_order_id.name or 'N/A'"/>
+                                </td>
+                            </tr>
+                            <!--<tr>
+                                <td><strong>Sales Order No:</strong> <span t-esc="doc.sale_order_id.name or ''"/></td>
+                            </tr> -->
+                        </table>
+
+
+                        <!-- Vehicle Details -->
+                        <table style="width: 100%; font-size: 10px; margin-bottom: 2px; border: 1px solid black; padding: 2px;">
+                            <tr>
+                                <th style="width: 100%; font-size: 10px; border-bottom: 1px solid black; padding: 2px;" colspan="5"> VEHICLE PARTICULARS</th>
+
+                            </tr>
+
+                            <tr>
+                                <td><strong>Registration no:</strong> </td>
+                                <td><strong>Model type</strong></td>
+                                 <td><strong>Vin no</strong></td>
+                                <td><strong>Odometer Reading</strong></td>
+                                 <td><strong>Section</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span t-esc="doc.vehicle_id.license_plate or 'Unknown plate'"/> </td>
+                                <td> <span t-esc="doc.vehicle_id.model_id.brand_id.name or ' '"/> <span t-esc="doc.vehicle_id.model_id.name or ' '"/></td>
+                                 <td><span t-esc="doc.vehicle_id.vin_sn or ''"/></td>
+                                 <td> <t t-esc="doc.sale_order_id.odometer_reading or '0.00'"/> km</td>
+                                 <td> <span t-esc="doc.vehicle_id.location or ' '"/> </td>
+
+                            </tr>
+                        </table>
+
+                         <div style="border: 1px solid black;">
+                            <!-- Authorized Works -->
+                            <div >We hereby authorize the following works to be carried out:</div>
+                            <div>
+                                <table style="width: 100%; font-size: 10px;">
+                                    <thead>
+                                        <tr>
+                                            <td style="padding: 2px; font-weight: bold;">Item</td>
+                                            <td style="padding: 2px; font-weight: bold;">Description</td>
+                                            <td style="padding: 2px; font-weight: bold;">Quantity</td>
+                                            <td style="padding: 2px; font-weight: bold;">Delivered</td>
+                                            <td style="padding: 2px; font-weight: bold;">Invoiced</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Loop through sale order lines -->
+                                        <t t-if="doc.sale_order_id and doc.sale_order_id.order_line">
+                                            <t t-foreach="doc.sale_order_id.order_line" t-as="line">
+                                                <tr>
+                                                    <!-- Product Name -->
+                                                    <td style="padding: 2px;">
+                                                        <span t-esc="line.product_id.name or 'Unknown Product'"/>
+                                                    </td>
+                                                    <td style="padding: 2px;">
+                                                        <span t-esc="line.product_id.name or 'Unknown Product'"/>
+                                                    </td>
+                                                    <td style="padding: 2px;">
+                                                        <span t-esc="line.product_uom_qty or '0'"/>
+                                                    </td>
+                                                    <td style="padding: 2px;">
+                                                        <span t-esc="line.qty_delivered or '0'"/>
+                                                    </td>
+                                                    <td style="padding: 2px;">
+                                                        <span t-esc="line.qty_invoiced or '0'"/>
+                                                    </td>
+                                                    <!--<td style="padding: 2px;">
+                                                        <span t-esc="line.product_uom.name or '0'"/>
+                                                    </td>
+                                                     <td style="padding: 2px;">
+                                                        <span t-esc="line.price_unit or ' '"/>
+                                                    </td>
+                                                     <td style="padding: 2px;">
+                                                        <span t-esc="line.tax_id.name or ' '"/>
+                                                    </td>-->
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <t t-if="not doc.sale_order_id or not doc.sale_order_id.order_line">
+                                            <tr>
+                                                <td colspan="2" style="padding: 2px; text-align: center;">
+
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2px;">
+                            <!-- Walk-Around Check Table (Split into 2 Columns) -->
+                            <div style="width: 100%; margin-bottom: 2px;">
+                                <div style="font-weight: bold; border: 1px solid black; border-bottom: none; padding: 2px; text-align: center; background-color: #f2f2f2;">
+                                    Walk-Around Check
+                                </div>
+                                <t t-set="checklist" t-value="doc.sale_order_id.check_list_item_ids"/>
+                                <t t-if="checklist">
+                                    <t t-set="mid_point" t-value="(len(checklist) + 1) // 2"/>
+                                    <t t-set="left_col" t-value="checklist[:mid_point]"/>
+                                    <t t-set="right_col" t-value="checklist[mid_point:]"/>
+                                </t>
+                                <t t-else="">
+                                    <t t-set="left_col" t-value="[]"/>
+                                    <t t-set="right_col" t-value="[]"/>
+                                </t>
+                                <div style="display: flex; width: 100%;">
+                                    <div style="width: 50%; float: left;">
+                                        <table style="width: 100%; font-size: 10px; border: 1px solid black; border-collapse: collapse; border-right: none;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="border: 1px solid black; padding: 2px; width: 80%;">Item</th>
+                                                    <th style="border: 1px solid black; padding: 2px;">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="left_col" t-as="check">
+                                                    <tr>
+                                                        <td style="border: 1px solid black; padding: 2px;">
+                                                            <span t-esc="check.checklist_item_id.name or ' '"/>
+                                                        </td>
+                                                        <td style="border: 1px solid black; padding: 2px; text-align: center;">
+                                                            <span t-if="check.is_available">✔</span>
+                                                            <span t-if="not check.is_available">✖</span>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                                <t t-if="not left_col">
+                                                    <tr><td colspan="2" style="border: 1px solid black; padding: 2px;">No items.</td></tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div style="width: 50%; float: right;">
+                                        <table style="width: 100%; font-size: 10px; border: 1px solid black; border-collapse: collapse;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="border: 1px solid black; padding: 2px; width: 80%;">Item</th>
+                                                    <th style="border: 1px solid black; padding: 2px;">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="right_col" t-as="check">
+                                                    <tr>
+                                                        <td style="border: 1px solid black; padding: 2px;">
+                                                            <span t-esc="check.checklist_item_id.name or ' '"/>
+                                                        </td>
+                                                        <td style="border: 1px solid black; padding: 2px; text-align: center;">
+                                                            <span t-if="check.is_available">✔</span>
+                                                            <span t-if="not check.is_available">✖</span>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                                <t t-if="len(right_col) &lt; len(left_col)">
+                                                    <tr>
+                                                        <td style="border: 1px solid black; padding: 2px;">&#160;</td>
+                                                        <td style="border: 1px solid black; padding: 2px;">&#160;</td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </div>
+                            <div style="display: flex; width: 100%;">
+                                <div style="width: 49%; margin-right: 2%; float: left;">
+                                    <table style="width: 100%; font-size: 10px; border: 1px solid black; border-collapse: collapse;">
+                                        <tr>
+                                            <th style="width: 100%; font-size: 10px; border-bottom: 1px solid black; padding: 2px; background-color: #f2f2f2;">Technician Remarks</th>
+                                        </tr>
+                                        <tbody>
+                                            <tr style="height: 30px;">
+                                                <td style="vertical-align: top; padding: 2px;">
+                                                    <span t-esc="doc.mechanic_remarks or ' '"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div style="width: 49%; float: right;">
+                                    <table style="width: 100%; font-size: 10px; border: 1px solid black; border-collapse: collapse;">
+                                        <tr>
+                                            <th style="width: 100%; font-size: 10px; border-bottom: 1px solid black; padding: 2px; background-color: #f2f2f2;">Service Advisor Remarks</th>
+                                        </tr>
+                                        <tbody>
+                                            <tr style="height: 30px;">
+                                                <td style="vertical-align: top; padding: 2px;">
+                                                    <span t-esc="doc.dispatch_service_advisor_remarks or ' '"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+
+
+                          <div style="clear: both;">
+
+                          </div>
+
+
+                        <!-- Signatures -->
+                        <table style="width: 100%; font-size: 10px; border: 1px solid black; border-collapse: collapse;">
+                            <tr>
+                                 <td style="padding: 2px; font-weight: bold;" >Customer's Signature subject to conditions overleaf </td>
+                                 <td style="padding: 2px; font-weight: bold;">Sign </td>
+                                 <td style="padding: 2px; font-weight: bold;">Date </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid black;">
+                                <td style="padding: 2px; ">Name: <span t-esc="doc.sale_order_id.partner_id.name or ' '"/></td>
+                                <td>   </td>
+                                <td style="padding: 2px; "><span t-esc="doc.today_date or ' '"/></td>
+                            </tr>
+                            <tr>
+                                 <td style="padding: 2px; font-weight: bold;" >Service Advisor </td>
+                                 <td style="padding: 2px; font-weight: bold;">Sign </td>
+                                 <td style="padding: 2px; font-weight: bold;">Date </td>
+                            </tr>
+                            <tr >
+                                <td style="padding: 2px; ">Name: <span t-esc="doc.mechanic_id.name or ' '"/></td>
+                                <td>   </td>
+                                <td style="padding: 2px; "><span t-esc="doc.today_date or ' '"/></td>
+                            </tr>
+                            <!--<tr>
+                                 <td style="padding: 2px; font-weight: bold;" >Technicians Responsible </td>
+                                 <td style="padding: 2px; font-weight: bold;">Sign </td>
+                                 <td style="padding: 2px; font-weight: bold;">Date </td>
+                            </tr>
+                            <tr >
+                                <td style="padding: 2px; ">Name: <span t-esc="doc.technician_ids.name or ' '"/></td>
+                                <td>   </td>
+                                <td style="padding: 2px; "><span t-esc="doc.today_date or ' '"/></td>
+                            </tr>-->
+                            <tr style="border-bottom: 1px solid black;">
+                                <td style="padding: 2px; font-weight: bold;">Technicians Responsible</td>
+                                <td style="padding: 2px; font-weight: bold; width: 20%;">Sign</td>
+                                <td style="padding: 2px; font-weight: bold; width: 20%;">Date</td>
+                            </tr>
+
+                            <t t-foreach="doc.technician_id" t-as="technician">
+                                <tr>
+                                    <td style="padding: 2px; border-top: 1px solid #ddd;">
+                                        <strong><span t-esc="technician.name"/></strong>
+                                    </td>
+                                    <td style="border-top: 1px solid #ddd;"></td>
+                                    <td style="padding: 2px; border-top: 1px solid #ddd;">
+                                        <span t-esc="doc.today_date or ''"/>
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <t t-if="not doc.technician_id">
+                                <tr>
+                                    <td style="padding: 2px; text-align: center; color: #888;" colspan="3">
+                                        No technicians assigned.
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+
+
+
+                        <p style="text-align: center; margin-top: 5px; font-size: 12px; font-weight: bold;">Thank you for choosing Isuzu!</p>
+                    </div>
+                </main>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,22 @@
+<odoo>
+    <record id="view_sale_order_form_custom" model="ir.ui.view">
+        <field name="name">sale.order.form.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add service_category_id dropdown to the form view -->
+            <xpath expr="//field[@name='vehicle_id']" position="after">
+                <field name="service_category_id"
+                       widget="many2one"
+                       options="{'no_create': True}"
+                       string="Service Category"/>
+
+                <!-- Add service_type dropdown with predefined values -->
+                <field name="service_type" widget="selection" string="Service Type"/>
+
+                <!-- Add order_type dropdown with predefined values -->
+                <field name="order_type" widget="selection" string="Order Type"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

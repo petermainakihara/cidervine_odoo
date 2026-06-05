@@ -1,0 +1,12 @@
+<odoo>
+    <template id="report_invoice_document_inherit" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@class='oe_structure']" position="inside">
+            <div class="row mt16 mb16">
+                <div class="col-6">
+                    <strong>Vehicle Details:</strong>
+                    <p>Vehicle: <t t-esc="o.vehicle_id.name"/></p>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,59 @@
+<odoo>
+    <record id="action_report_service_history" model="ir.actions.report">
+        <field name="name">Service History Report</field>
+        <field name="model">service.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mp_service_reports.report_service_history</field>
+        <field name="report_file">mp_service_reports.report_service_history</field>
+        <field name="print_report_name">'Service History - %s' % (object.vehicle_id.name or 'Unknown Vehicle')</field>
+        <field name="binding_model_id" ref="model_service_report"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+    <record id="view_service_report_tree" model="ir.ui.view">
+        <field name="name">service.report.tree</field>
+        <field name="model">service.report</field>
+        <field name="arch" type="xml">
+            <list>
+                 <field name="vehicle_id"/>
+                <field name="owner_id"/>
+                <field name="visits"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_service_report_form" model="ir.ui.view">
+    <field name="name">service.report.form</field>
+    <field name="model">service.report</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="vehicle_id"/>
+                    <field name="owner_id"/>
+                    <field name="visits"/>
+                </group>
+                <notebook>
+                    <page string="Service History">
+                        <field name="service_history_ids" readonly="1">
+                            <list>
+                                <!-- Add an explicit button to view the report -->
+                                <field name="service_date" string="Service Date" widget="handle_click"/>
+                                <field name="check_in_time"/>
+                                <field name="check_out_time"/>
+                                <field name="odometer_reading"/>
+                                <button name="action_view_service_history_report" string="View Report" type="object" class="btn-link"/>
+                            </list>
+                        </field>
+
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
+</odoo>

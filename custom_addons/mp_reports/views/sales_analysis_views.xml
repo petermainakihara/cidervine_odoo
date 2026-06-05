@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The master search view with all our dimensions -->
+    <record id="view_cider_sales_analysis_search" model="ir.ui.view">
+        <field name="name">cider.sales.analysis.report.search</field>
+        <field name="model">cider.sales.analysis.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="warehouse_id"/>
+                <field name="sale_order_type"/>
+                <field name="revenue_type"/>
+                <field name="vehicle_model_id"/>
+                <field name="product_category_id"/>
+                <group expand="1" string="Group By">
+                    <filter string="Location" name="group_location" context="{'group_by': 'warehouse_id'}"/>
+                    <filter string="Order Type" name="group_order_type" context="{'group_by': 'sale_order_type'}"/>
+                    <filter string="Revenue Type" name="group_revenue_type" context="{'group_by': 'revenue_type'}"/>
+                    <filter string="Vehicle Model" name="group_vehicle_model" context="{'group_by': 'vehicle_model_id'}"/>
+                    <filter string="Product Category" name="group_product_category" context="{'group_by': 'product_category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- The master pivot view -->
+    <record id="view_cider_sales_analysis_pivot" model="ir.ui.view">
+        <field name="name">cider.sales.analysis.report.pivot</field>
+        <field name="model">cider.sales.analysis.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Analysis" disable_linking="True">
+                <field name="warehouse_id" type="row"/>
+                <field name="revenue_type" type="row"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- NEW List (Tree) View -->
+    <record id="view_cider_sales_analysis_tree" model="ir.ui.view">
+        <field name="name">cider.sales.analysis.report.tree</field>
+        <field name="model">cider.sales.analysis.report</field>
+        <field name="arch" type="xml">
+            <list string="Sales Analysis Details" create="false" edit="false" delete="false">
+                <field name="order_date"/>
+                <field name="order_name"/>
+                <field name="warehouse_id"/>
+                <field name="sale_order_type"/>
+                <field name="revenue_type"/>
+                <field name="partner_id"/>
+                <field name="vehicle_model_id"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total Quantity"/>
+                <field name="price_subtotal" sum="Total Subtotal"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- NEW Form View -->
+    <record id="view_cider_sales_analysis_form" model="ir.ui.view">
+        <field name="name">cider.sales.analysis.report.form</field>
+        <field name="model">cider.sales.analysis.report</field>
+        <field name="arch" type="xml">
+            <form string="Sales Analysis Detail" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group string="Order &amp; Location">
+                            <field name="order_name"/>
+                            <field name="order_date"/>
+                            <field name="company_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="sale_order_type"/>
+                        </group>
+                        <group string="Participants">
+                            <field name="partner_id"/>
+                            <field name="technician_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Product &amp; Service">
+                            <field name="product_id"/>
+                            <field name="product_category_id"/>
+                            <field name="revenue_type"/>
+                            <field name="quantity"/>
+                            <field name="price_subtotal"/>
+                        </group>
+                        <group string="Vehicle">
+                            <field name="vehicle_id"/>
+                            <field name="vehicle_model_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- UPDATED Main Action -->
+    <record id="action_cider_sales_analysis_report" model="ir.actions.act_window">
+        <field name="name">Cider Vine Sales Analysis</field>
+        <field name="res_model">cider.sales.analysis.report</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="search_view_id" ref="view_cider_sales_analysis_search"/>
+        <field name="context">{'search_default_group_location': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+   
+    1. CREATE A NEW, STANDALONE LAYOUT THAT INCLUDES STANDARD VARIABLES
+  
+    This is our master footer-less layout. It's a self-contained copy
+    of the standard layout with the footer section removed.
+    -->
+    <template id="external_layout_no_footer">
+        <!-- Add standard variables required by the layout -->
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="o and 'company_id' in o">
+                <t t-set="company" t-value="o.company_id"/>
+            </t>
+            <t t-elif="o and 'company' in o">
+                <t t-set="company" t-value="o.company"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <!-- Header Section -->
+        <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            <div class="row">
+                <div class="col-6">
+                    <img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                </div>
+                <div class="col-5 offset-1" name="company_address">
+                    <ul class="list-unstyled" name="company_address_list">
+                        <li t-if="company.is_company_details_empty"><span t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'></span></li>
+                        <li t-else=""><span t-field="company.company_details"></span></li>
+                        <li t-if="not forced_vat"/>
+                        <li t-else="">
+                            <t t-esc="company.country_id.vat_label or 'Tax ID'"/>:
+                            <span t-esc="forced_vat"/>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body/Article Section -->
+        <div class="article o_report_layout_bold" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+
+        <!-- FOOTER SECTION IS INTENTIONALLY DELETED -->
+    </template>
+
+
+    <!--
+    2. APPLY THE NEW LAYOUT TO THE STANDARD PAYSLIP REPORT
+    -->
+    <template id="report_payslip_no_footer_custom" inherit_id="hr_payroll.report_payslip">
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">mp_cidervine_workshop_2.external_layout_no_footer</attribute>
+        </xpath>
+    </template>
+
+
+    <!--
+    3. (NEW) APPLY THE NEW LAYOUT TO THE PAYMENT RECEIPT REPORT
+    This new block targets the standard Payment Receipt template and
+    replaces its layout call with our footer-less one.
+    -->
+    <template id="report_payment_receipt_no_footer_custom" inherit_id="account.report_payment_receipt_document">
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">mp_cidervine_workshop_2.external_layout_no_footer</attribute>
+        </xpath>
+    </template>
+
+</odoo>

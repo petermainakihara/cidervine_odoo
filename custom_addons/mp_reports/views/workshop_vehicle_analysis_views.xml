@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pivot View -->
+    <record id="view_workshop_vehicle_analysis_report_pivot" model="ir.ui.view">
+        <field name="name">workshop.vehicle.analysis.report.pivot</field>
+        <field name="model">workshop.vehicle.analysis.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Vehicle &amp; Revenue Analysis" disable_linking="True">
+                <!-- UPDATED: Using warehouse_id -->
+                <field name="warehouse_id" type="row"/>
+                <field name="vehicle_category_id" type="row"/>
+                <field name="total_parts_revenue" type="measure"/>
+                <field name="total_labour_revenue" type="measure"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="vehicle_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- List (Tree) View -->
+    <record id="view_workshop_vehicle_analysis_report_tree" model="ir.ui.view">
+        <field name="name">workshop.vehicle.analysis.report.tree</field>
+        <field name="model">workshop.vehicle.analysis.report</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle &amp; Revenue" create="false" edit="false" delete="false">
+                <field name="order_date"/>
+                <field name="order_name"/>
+                <field name="sale_order_type"/>
+                <!-- UPDATED: Using warehouse_id -->
+                <field name="warehouse_id"/>
+                <field name="partner_id"/>
+                <field name="vehicle_id"/>
+                <field name="vehicle_category_id"/>
+                <field name="technician_id"/>
+                <field name="total_parts_revenue" sum="Total Parts"/>
+                <field name="total_labour_revenue" sum="Total Labour"/>
+                <field name="total_revenue" sum="Total Revenue"/>
+                <field name="order_state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_workshop_vehicle_analysis_report_form" model="ir.ui.view">
+        <field name="name">workshop.vehicle.analysis.report.form</field>
+        <field name="model">workshop.vehicle.analysis.report</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Analysis Record" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group string="Order Details">
+                            <field name="order_name"/>
+                            <field name="order_date"/>
+                             <!-- UPDATED: Using warehouse_id -->
+                            <field name="warehouse_id"/>
+                            <field name="order_state"/>
+                        </group>
+                        <group string="Participants">
+                            <field name="partner_id"/>
+                            <field name="technician_id"/>
+                        </group>
+                    </group>
+                    <group>
+                         <group string="Vehicle Details">
+                            <field name="vehicle_id"/>
+                            <field name="vehicle_category_id"/>
+                        </group>
+                        <group string="Revenue Summary">
+                            <field name="total_parts_revenue"/>
+                            <field name="total_labour_revenue"/>
+                            <field name="total_revenue"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_workshop_vehicle_analysis_report" model="ir.actions.act_window">
+        <field name="name">Vehicle &amp; Revenue Analysis</field>
+        <field name="res_model">workshop.vehicle.analysis.report</field>
+        <field name="view_mode">pivot,list,form</field>
+    </record>
+</odoo>

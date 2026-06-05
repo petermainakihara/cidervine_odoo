@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_fleet_vehicle_category_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.category.form</field>
+        <field name="model">fleet.vehicle.category</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_fleet_vehicle_category_tree" model="ir.ui.view">
+        <field name="name">fleet.vehicle.category.tree</field>
+        <field name="model">fleet.vehicle.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_fleet_vehicle_category" model="ir.actions.act_window">
+        <field name="name">Vehicle Categories</field>
+        <field name="res_model">fleet.vehicle.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item (under Fleet -> Configuration) -->
+    <menuitem
+        id="menu_fleet_vehicle_category"
+        name="Vehicle Categories"
+        parent="fleet.menu_fleet_configuration"
+        action="action_fleet_vehicle_category"
+        sequence="20"/>
+
+    <!-- Add Category field to the Fleet Vehicle Form View -->
+    <record id="fleet_vehicle_view_form_inherit_category" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.category</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='model_id']" position="after">
+                <field name="category_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

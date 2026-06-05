@@ -1,0 +1,36 @@
+version: '3'
+services:
+  db:
+    image: postgres:16
+    container_name: cidervine_01_postgres_database
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=8BPr72IkeIvthxwZNCWD
+      - POSTGRES_DB=postgres
+    restart: always             # run as a service
+    volumes:
+      - ./postgresql:/var/lib/postgresql/data
+
+  odoo18:
+    build: .
+    image: odoo:18
+    container_name: cidervine_01_odoo_platform
+    depends_on:
+      - db
+    ports:
+      - "8973:8069"
+    tty: true
+    command: --
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=8BPr72IkeIvthxwZNCWD
+    volumes:
+      #- /etc/timezone:/etc/timezone:ro
+      #- /etc/localtime:/etc/localtime:ro
+      # - ./entrypoint.sh:/entrypoint.sh   # if you want to install additional Python packages, uncomment this line!
+      - /opt/cidervine_01_odoo_platform/addons/community:/mnt/extra-addons
+      - /opt/cidervine_01_odoo_platform/addons/enterprise:/mnt/enterprise-addons
+      - ./custom_addons:/mnt/custom-addons 
+      - /opt/cidervine_01_odoo_platform/etc/odoo:/etc/odoo
+    restart: always             # run as a service

@@ -1,0 +1,32 @@
+<odoo>
+    <record id="view_sale_order_form_inherit_vehicle_check_in" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.vehicle.check.in</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <!-- Vehicle Check In Tab -->
+                <page string="Vehicle Check In">
+                    <field name="check_list_item_ids">
+                        <list editable="bottom">
+                            <field name="checklist_item_id" readonly="0"/>
+                            <field name="is_available" string="Is Available"/>
+                            <field name="narration"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <!-- Service Advisor Tab -->
+                <page string="Service advisor remarks">
+                    <group>
+                        <field name="service_advisor_remarks" placeholder="Enter service advisor remarks here..."/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

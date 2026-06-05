@@ -1,0 +1,149 @@
+<odoo>
+    <!-- Tree and Search Views from your V17 module -->
+    <record id="view_workshop_order_tree" model="ir.ui.view">
+        <field name="name">workshop.order.tree</field>
+        <field name="model">workshop.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sale_order_id" widget="many2one_avatar"/>
+                <field name="state"/>
+                <field name="vehicle_id"/>
+                <field name="check_in_time"/>
+                <field name="mechanic_id"/>
+                <field name="technician_ids"/>
+                <field name="service_start_time"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_workshop_order_search" model="ir.ui.view">
+        <field name="name">workshop.order.search</field>
+        <field name="model">workshop.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sale_order_id"/>
+                <field name="vehicle_id"/>
+                <field name="state"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('state','=','in_progress')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- The complete Form View from your V17 module -->
+    <record id="view_workshop_order_form" model="ir.ui.view">
+        <field name="name">workshop.order.form</field>
+        <field name="model">workshop.order</field>
+        <field name="arch" type="xml">
+            <form string="Workshop Order">
+                <header>
+                    <!-- Start Service: Visible only in draft -->
+                    <button name="start_service"
+                            type="object"
+                            string="Start Service"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <!-- Pause Service: Visible when service is in progress -->
+                    <button name="pause_service"
+                            type="object"
+                            string="Pause Service"
+                            class="btn-warning"
+                            invisible="state != 'in_progress'"/>
+                    <!-- Resume Service: Visible when service is paused -->
+                    <button name="resume_service"
+                            type="object"
+                            string="Resume Service"
+                            class="btn-success"
+                            invisible="state != 'paused'"/>
+                    <!-- End Service: Visible when service is in progress or paused -->
+                    <button name="end_service"
+                            type="object"
+                            string="End Service"
+                            class="btn-primary"
+                            invisible="state not in ('in_progress', 'paused')"/>
+                    <!-- Dispatch Service: Visible when service is delivered and dispatch_date is not set -->
+                    <button name="dispatch_service"
+                            type="object"
+                            string="Dispatch"
+                            class="btn-primary"
+                            invisible="dispatch_date or state != 'delivered'"/>
+                    <!-- Create Invoice button: Visible when service is delivered -->
+                    <button id="create_invoice"
+                            name="action_create_invoice_from_sale"
+                            string="Create Invoice"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'delivered'"/>
+                    <!-- View Report button -->
+                    <button name="action_view_report"
+                            type="object"
+                            string="View Report"
+                            class="btn-secondary"
+                            icon="fa-file"
+                            invisible="not dispatch_date"/>
+                    <!-- Display computed elapsed time -->
+                    <field name="elapsed_time" readonly="1" string="Elapsed Time"/>
+                    <!-- Delivery button -->
+                    <button name="action_open_delivery"
+                            type="object"
+                            string="Delivery"
+                            class="btn-secondary"
+                            icon="fa-truck"
+                            invisible="state != 'delivered'"/>
+                </header>
+                <sheet>
+                    <!-- Sheet content from your V17 view -->
+                    <group name="sale_header">
+                        <group name="vehicle_details">
+                            <field name="sale_order_id" readonly="1"/>
+                            <field name="vehicle_owner" readonly="1"/>
+                            <field name="vehicle_id" readonly="1"/>
+                            <field name="mechanic_id" required="1"/>
+                            <field name="technician_id" required="1"/>
+                            <field name="check_in_time" readonly="1"/>
+                            <field name="check_out_time" readonly="1"/>
+                            <field name="final_odometer_reading" required="1"/>
+                        </group>
+                        <group name="workshop_order_details">
+                            <field name="dispatch_date" readonly="1"/>
+                            <field name="service_start_time" readonly="1"/>
+                            <field name="service_end_time" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="order_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Vehicle Dispatch Checklist">
+                             <field name="dispatch_checklist_item_ids">
+                                 <list editable="bottom">
+                                     <field name="checklist_item_id"/>
+                                     <field name="is_available"/>
+                                     <field name="narration"/>
+                                 </list>
+                             </field>
+                       </page>
+                        <page string="Technician Remarks">
+                            <field name="mechanic_remarks" widget="html"/>
+                        </page>
+                        <page string="Service Advisor Remarks">
+                            <field name="dispatch_service_advisor_remarks" widget="html" invisible="not service_end_time" required="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

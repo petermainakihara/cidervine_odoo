@@ -1,0 +1,3 @@
+from . import workshop_vehicle_analysis_report
+from . import workshop_product_analysis_report
+from . import workshop_vehicle_product_report
